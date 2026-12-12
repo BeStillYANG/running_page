@@ -7,7 +7,8 @@ permissions:
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 0 * * *'
+    - cron: '17 0 * * *'   # UTC 00:17 = 北京 08:17（非整点，避开高峰）
+    - cron: '17 2 * * *'   # UTC 02:17 = 北京 10:17（兜底，防定时被丢弃）
   push:
     branches:
       - master
